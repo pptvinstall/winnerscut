@@ -842,17 +842,15 @@ const STATE_TAXES = [
 ];
 
 // Federal: mandatory 24% withholding + effective top marginal up to 37%
-// For large jackpots (over ~$89,075 single filer 2025) the top bracket is 37%
+// Large jackpots land in the top 37% bracket (over $640,600 single filer, 2026)
 // Mandatory IRS withholding = 24%; additional owed at tax time up to 37%
 const FED_WITHHOLDING = 0.24;   // mandatory upfront
-const FED_TOP_RATE    = 0.37;   // effective rate for large jackpots (top bracket)
 // Note: for Fantasy 5 (smaller prizes) withholding threshold is $5,000+
 // We'll use 37% effective for any amount >$600k (clearly in top bracket)
 // For smaller amounts we'll calculate properly
 
 // Lump sum ratios by game (approximate; F5 is always cash)
 const LUMP_RATIOS = { f5:1.0, pb:0.60, mm:0.60, custom:0.60 };
-const LUMP_LABELS = { f5:'F5 pays cash (no annuity)', pb:'~60% cash value est.', mm:'~60% cash value est.', custom:'~60% cash value est.' };
 
 let currentGame = 'f5';
 let lumpMode = 'auto';
@@ -933,17 +931,17 @@ function toggleFeeInput(rowId, show) {
 }
 
 // ─── TAX CALCULATION ─────────────────────────────────────────────────────────
-// Federal income tax for single filer 2025 brackets (on ordinary income)
+// Federal income tax, 2026 single-filer brackets (IRS Rev. Proc. 2025-32)
 function federalTax(taxable) {
   if(taxable <= 0) return 0;
-  // 2025 single filer brackets
+  // 2026 single filer brackets (IRS Rev. Proc. 2025-32)
   const brackets = [
-    [11925, 0.10],
-    [48475 - 11925, 0.12],
-    [103350 - 48475, 0.22],
-    [197300 - 103350, 0.24],
-    [250525 - 197300, 0.32],
-    [626350 - 250525, 0.35],
+    [12400, 0.10],
+    [50400 - 12400, 0.12],
+    [105700 - 50400, 0.22],
+    [201775 - 105700, 0.24],
+    [256225 - 201775, 0.32],
+    [640600 - 256225, 0.35],
     [Infinity, 0.37],
   ];
   let tax = 0, remaining = taxable;
@@ -1112,7 +1110,7 @@ function renderForwardResults() {
       <div class="result-row deduction">
         <div>
           <div class="result-label">Federal Income Tax</div>
-          <span class="result-label-sub">${r.fedEffective.toFixed(1)}% effective (2025 brackets, single)</span>
+          <span class="result-label-sub">${r.fedEffective.toFixed(1)}% effective (2026 brackets, single)</span>
         </div>
         <div class="result-val">−$${fmt(r.fedTax)}</div>
       </div>
@@ -1156,7 +1154,7 @@ function renderForwardResults() {
         <div class="result-val">$${fmt(r.net)}</div>
       </div>
     </div>
-    <div class="info-note">Federal tax uses 2025 IRS single-filer brackets.<br>State rates current as of 2024–2025 tax year.<br>Consult a CPA before claiming any prize.</div>
+    <div class="info-note">Federal tax uses 2026 IRS single-filer brackets.<br>State rates current as of 2024–2025 tax year.<br>Consult a CPA before claiming any prize.</div>
   `;
 }
 
@@ -1201,7 +1199,7 @@ function renderBackwardResults() {
       <div class="result-row deduction">
         <div>
           <div class="result-label">Federal Tax</div>
-          <span class="result-label-sub">2025 brackets, single filer</span>
+          <span class="result-label-sub">2026 brackets, single filer</span>
         </div>
         <div class="result-val">−$${fmt(r.fedTax)}</div>
       </div>
@@ -1245,7 +1243,7 @@ function renderBackwardResults() {
         <div class="result-val">$${fmt(r.desiredNet)}</div>
       </div>
     </div>
-    <div class="info-note">Federal tax uses 2025 IRS single-filer brackets.<br>Results are estimates. Consult a tax professional.</div>
+    <div class="info-note">Federal tax uses 2026 IRS single-filer brackets.<br>Results are estimates. Consult a tax professional.</div>
   `;
 }
 
