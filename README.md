@@ -1,5 +1,7 @@
 # Winner's Cut: Lottery Take-Home Calculator
 
+> **Moved:** This repository is archived. The live app is now at https://pptvinstall.github.io/jwood-tools/winnerscut/ and its source lives in the `jwood-tools` repo under `winnerscut/`. The old URL redirects there.
+
 See what a lottery jackpot is really worth after taxes, or work backward from the amount you want to keep.
 
 ## Use it
